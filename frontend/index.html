@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CoverageX Todo App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Todo Tasks</h1>
+      <p class="subtitle">Create tasks and track the latest 5 pending ones.</p>
+    </header>
+
+    <main>
+      <section class="new-task">
+        <h2>Create a new task</h2>
+        <form id="task-form">
+          <div class="form-group">
+            <label for="title">Title <span class="required">*</span></label>
+            <input type="text" id="title" name="title" maxlength="255" required />
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn primary">Add Task</button>
+        </form>
+        <p id="form-error" class="error-message" hidden></p>
+      </section>
+
+      <section class="task-list-section">
+        <div class="task-list-header">
+          <h2>Latest pending tasks</h2>
+          <button id="refresh-btn" class="btn outline" type="button">Refresh</button>
+        </div>
+        <div id="task-list" class="task-list">
+          <!-- Task cards will be injected here -->
+        </div>
+        <p id="no-tasks" class="empty-state" hidden>No pending tasks yet. Add one above!</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
